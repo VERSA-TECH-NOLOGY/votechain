@@ -1,0 +1,274 @@
+
+{% extends "base.html" %}
+
+{% block title %}Public Election Monitor | VoteChain{% endblock %}
+
+{% block content %}
+
+<section class="monitor-hero">
+
+    <div>
+        <span class="eyebrow">PUBLIC TRANSPARENCY PORTAL</span>
+
+        <h1>Election Monitor</h1>
+
+        <p>
+            Explore anonymous vote records and inspect
+            blockchain integrity.
+        </p>
+    </div>
+
+    <div class="network-status">
+        <span class="pulse-dot"></span>
+        MONITORING ACTIVE
+    </div>
+
+</section>
+
+
+<!-- Election statistics -->
+<section class="stats-grid">
+
+    <article class="stat-card">
+
+        <span>Total Votes Recorded</span>
+
+        <h2>{{ data.total_votes }}</h2>
+
+        <small>Anonymous ballot transactions</small>
+
+    </article>
+
+
+    <article class="stat-card">
+
+        <span>Blockchain Blocks</span>
+
+        <h2>{{ data.block_count }}</h2>
+
+        <small>Including Genesis Block</small>
+
+    </article>
+
+
+    <article class="stat-card">
+
+        <span>Network Integrity</span>
+
+        <h2 class="{{ 'good' if valid else 'bad' }}">
+            {{ 'VALID' if valid else 'FAILED' }}
+        </h2>
+
+        <small>{{ message }}</small>
+
+    </article>
+
+</section>
+
+
+<!-- Candidate results -->
+<section class="dashboard-panel">
+
+    <div class="panel-heading">
+
+        <div>
+            <span class="eyebrow">ELECTION ANALYTICS</span>
+            <h2>Candidate Results</h2>
+        </div>
+
+        <span class="result-tag">DEMO RESULTS</span>
+
+    </div>
+
+
+    {% for candidate in data.results %}
+
+        <div class="result-item">
+
+            <div class="result-top">
+
+                <div>
+                    <strong>{{ candidate.name }}</strong>
+                    <small>{{ candidate.party }}</small>
+                </div>
+
+                <strong>{{ candidate.votes }} votes</strong>
+
+            </div>
+
+            <div class="progress-track">
+
+                <div
+                    class="progress-fill"
+                    style="width: {{ (candidate.votes / data.total_votes * 100) if data.total_votes else 0 }}%">
+                </div>
+
+            </div>
+
+        </div>
+
+    {% endfor %}
+
+</section>
+
+
+<!-- Blockchain verification -->
+<section class="verification-panel">
+
+    <div class="verification-icon">
+        ⛓
+    </div>
+
+    <div class="verification-text">
+
+        <span class="eyebrow">CRYPTOGRAPHIC VERIFICATION</span>
+
+        <h2>
+            {{ "Blockchain Verified" if valid else "Tampering Detected" }}
+        </h2>
+
+        <p>{{ message }}</p>
+
+    </div>
+
+    <div class="verification-status {{ 'good-bg' if valid else 'bad-bg' }}">
+        {{ "VALID" if valid else "INVALID" }}
+    </div>
+
+</section>
+
+
+<!-- Recent public transactions -->
+<section class="dashboard-panel">
+
+    <div class="panel-heading">
+
+        <div>
+            <span class="eyebrow">PUBLIC LEDGER</span>
+            <h2>Recent Vote Transactions</h2>
+        </div>
+
+        <span class="result-tag">ANONYMOUS</span>
+
+    </div>
+
+
+    {% if transactions %}
+
+        <div class="table-wrapper">
+
+            <table>
+
+                <thead>
+
+                    <tr>
+                        <th>Block</th>
+                        <th>Candidate</th>
+                        <th>Timestamp</th>
+                        <th>Transaction Hash</th>
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    {% for tx in transactions %}
+
+                    <tr>
+
+                        <td>#{{ tx.block_index }}</td>
+
+                        <td>{{ tx.candidate_name }}</td>
+
+                        <td>{{ tx.timestamp[:19].replace("T", " ") }}</td>
+
+                        <td>
+                            <code>{{ tx.transaction_hash }}...</code>
+                        </td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    {% else %}
+
+        <div class="empty-state">
+
+            <div>📭</div>
+
+            <h3>No votes recorded yet.</h3>
+
+            <p>Transactions will appear here after the first demonstration vote.</p>
+
+        </div>
+
+    {% endif %}
+
+</section>
+
+
+<!-- Blockchain blocks -->
+<section class="dashboard-panel">
+
+    <div class="panel-heading">
+
+        <div>
+            <span class="eyebrow">BLOCKCHAIN EXPLORER</span>
+            <h2>Recorded Blocks</h2>
+        </div>
+
+        <span class="result-tag">{{ blocks|length }} BLOCKS</span>
+
+    </div>
+
+
+    {% for block in blocks|reverse %}
+
+        <article class="block-item">
+
+            <div class="block-number">
+                #{{ block.block_index }}
+            </div>
+
+            <div class="block-details">
+
+                <strong>
+                    {{ "Genesis Block" if block.block_index == 0 else "Voting Block" }}
+                </strong>
+
+                <small>{{ block.timestamp }}</small>
+
+                <div class="hash-label">BLOCK HASH</div>
+
+                <code>{{ block.block_hash }}</code>
+
+                <div class="hash-label">PREVIOUS HASH</div>
+
+                <code>{{ block.previous_hash }}</code>
+
+            </div>
+
+        </article>
+
+    {% endfor %}
+
+</section>
+
+
+<div class="refresh-area">
+
+    <p>Public election records are available for independent inspection.</p>
+
+    <button class="btn-outline dark-button" onclick="window.location.reload()">
+        ↻ Refresh Monitoring Data
+    </button>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,131 @@
+
+{% extends "base.html" %}
+
+{% block title %}VoteChain | Transparent Digital Voting{% endblock %}
+
+{% block content %}
+
+<section class="hero">
+
+    <div class="hero-content">
+
+        <div class="hero-tag">
+            <span class="pulse-dot"></span>
+            BLOCKCHAIN-POWERED TRANSPARENCY
+        </div>
+
+        <h1>
+            Your vote.<br>
+            <span>Your voice.</span><br>
+            Your future.
+        </h1>
+
+        <p>
+            Discover a voting experience built around transparency.
+            Cast your vote and let everyone independently monitor
+            the public election record.
+        </p>
+
+        <div class="hero-actions">
+
+            <a href="{{ url_for('signup') }}" class="btn-primary">
+                Create Account →
+            </a>
+
+            <a href="{{ url_for('monitor') }}" class="btn-outline">
+                Explore Live Monitor
+            </a>
+
+        </div>
+
+        <div class="hero-note">
+            <span>✓</span> Public blockchain monitoring
+            <span>✓</span> Anonymous demo ballots
+        </div>
+
+    </div>
+
+
+    <div class="hero-visual">
+
+        <div class="visual-card">
+
+            <div class="visual-header">
+                <span>NETWORK STATUS</span>
+                <span class="online">● ACTIVE</span>
+            </div>
+
+            <div class="visual-shield">
+                <svg viewBox="0 0 100 100" fill="none">
+                    <path d="M50 5L90 20V48C90 72 72 88 50 97C28 88 10 72 10 48V20L50 5Z"
+                          stroke="#10B981" stroke-width="5"/>
+                    <path d="M30 50L43 63L70 35"
+                          stroke="#10B981" stroke-width="7"
+                          stroke-linecap="round"/>
+                </svg>
+            </div>
+
+            <h3>Transparent Records</h3>
+
+            <p>Cryptographically linked vote records</p>
+
+            <div class="visual-line"></div>
+
+            <div class="visual-footer">
+                <span>SHA-256 SECURITY</span>
+                <span>VOTECHAIN</span>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<section class="features">
+
+    <div class="section-heading">
+        <span class="eyebrow">WHY VOTECHAIN?</span>
+        <h2>Transparency at every step.</h2>
+        <p>Explore the technology behind our voting demonstration.</p>
+    </div>
+
+    <div class="feature-grid">
+
+        <article class="feature-card">
+            <div class="feature-icon">🔐</div>
+            <h3>Secure Accounts</h3>
+            <p>Password hashing and account-based voting access.</p>
+        </article>
+
+        <article class="feature-card">
+            <div class="feature-icon">⛓️</div>
+            <h3>Blockchain Records</h3>
+            <p>Every recorded ballot is linked through cryptographic hashes.</p>
+        </article>
+
+        <article class="feature-card">
+            <div class="feature-icon">📊</div>
+            <h3>Public Monitoring</h3>
+            <p>Citizens can inspect anonymous transactions and election totals.</p>
+        </article>
+
+    </div>
+
+</section>
+
+
+<section class="bottom-cta">
+
+    <span class="eyebrow">THE FUTURE OF TRANSPARENCY</span>
+
+    <h2>Don't just trust the results.<br>Inspect the records.</h2>
+
+    <a href="{{ url_for('monitor') }}" class="btn-primary">
+        View Public Monitor →
+    </a>
+
+</section>
+
+{% endblock %}

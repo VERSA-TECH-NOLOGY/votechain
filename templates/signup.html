@@ -1,0 +1,77 @@
+
+{% extends "base.html" %}
+
+{% block title %}Create Account | VoteChain{% endblock %}
+
+{% block content %}
+
+<section class="auth-section">
+
+    <div class="auth-card">
+
+        <div class="auth-icon">✦</div>
+
+        <span class="eyebrow">JOIN THE PLATFORM</span>
+
+        <h1>Create your account.</h1>
+
+        <p class="muted">
+            Join the VoteChain demonstration and experience transparent voting.
+        </p>
+
+        <form method="POST" class="auth-form">
+
+            <label>Username</label>
+
+            <input
+                type="text"
+                name="username"
+                placeholder="Choose a username"
+                minlength="3"
+                required
+            >
+
+            <label>Email address</label>
+
+            <input
+                type="email"
+                name="email"
+                placeholder="you@example.com"
+                required
+            >
+
+            <label>Password</label>
+
+            <input
+                type="password"
+                name="password"
+                placeholder="At least 8 characters"
+                minlength="8"
+                required
+            >
+
+            <label>Confirm password</label>
+
+            <input
+                type="password"
+                name="confirm_password"
+                placeholder="Enter password again"
+                required
+            >
+
+            <button type="submit" class="btn-primary full-width">
+                Create My Account →
+            </button>
+
+        </form>
+
+        <p class="auth-switch">
+            Already registered?
+            <a href="{{ url_for('login') }}">Login here</a>
+        </p>
+
+    </div>
+
+</section>
+
+{% endblock %}

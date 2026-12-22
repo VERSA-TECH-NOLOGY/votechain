@@ -1,0 +1,114 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#071b15">
+
+    <title>{% block title %}VoteChain{% endblock %}</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+    <script defer
+            src="{{ url_for('static', filename='script.js') }}"></script>
+</head>
+
+<body>
+
+<header class="navbar">
+
+    <a href="/" class="brand">
+
+        <!-- Custom VoteChain SVG logo -->
+        <svg viewBox="0 0 48 48" class="logo-icon" fill="none">
+            <path d="M24 3L42 10V23C42 34 34 42 24 46C14 42 6 34 6 23V10L24 3Z"
+                  fill="#10B981"/>
+
+            <path d="M15 23L21 29L34 16"
+                  stroke="#062B20"
+                  stroke-width="4"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"/>
+        </svg>
+
+        <span>Vote<span class="brand-highlight">Chain</span></span>
+
+    </a>
+
+    <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">
+        ☰
+    </button>
+
+    <nav class="nav-links" id="navLinks">
+
+        <a href="/">Home</a>
+
+        <a href="{{ url_for('monitor') }}">Live Monitor</a>
+
+        {% if session.get("user_id") %}
+
+            <a href="{{ url_for('vote') }}">Voting Booth</a>
+
+            <form action="{{ url_for('logout') }}" method="POST" class="logout-form">
+                <button class="nav-button" type="submit">Logout</button>
+            </form>
+
+        {% else %}
+
+            <a href="{{ url_for('login') }}">Login</a>
+
+            <a href="{{ url_for('signup') }}" class="nav-cta">
+                Get Started
+            </a>
+
+        {% endif %}
+
+    </nav>
+
+</header>
+
+
+<main class="main-content">
+
+    <div class="demo-banner">
+        <span>●</span>
+        EDUCATIONAL PROTOTYPE · FICTIONAL ELECTION DATA
+    </div>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+
+        {% for category, message in messages %}
+
+            <div class="flash {{ category }}">
+                {{ message }}
+            </div>
+
+        {% endfor %}
+
+    {% endwith %}
+
+    {% block content %}{% endblock %}
+
+</main>
+
+
+<footer class="footer">
+
+    <a href="/" class="brand footer-brand">
+        Vote<span class="brand-highlight">Chain</span>
+    </a>
+
+    <p>Your vote. Your voice. Your record.</p>
+
+    <p>Built as an educational blockchain voting prototype.</p>
+
+    <p class="footer-small">© 2026 VoteChain Demonstration</p>
+
+</footer>
+
+</body>
+</html>

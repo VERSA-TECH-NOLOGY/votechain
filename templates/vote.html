@@ -1,0 +1,98 @@
+
+{% extends "base.html" %}
+
+{% block title %}Voting Booth | VoteChain{% endblock %}
+
+{% block content %}
+
+<section class="voting-section">
+
+    <div class="section-heading">
+
+        <span class="eyebrow">OFFICIAL DEMONSTRATION BALLOT</span>
+
+        <h1>Your voice matters.</h1>
+
+        <p>Welcome, {{ user.username }}. Select one candidate.</p>
+
+    </div>
+
+
+    {% if user.has_voted %}
+
+        <div class="already-voted">
+
+            <div class="success-icon">✓</div>
+
+            <h2>Your vote has been recorded.</h2>
+
+            <p>
+                This account has already voted in this demonstration.
+                You cannot submit another vote.
+            </p>
+
+            <a href="{{ url_for('monitor') }}" class="btn-primary">
+                Monitor Election Results →
+            </a>
+
+        </div>
+
+    {% else %}
+
+        <form method="POST" class="ballot-form" id="ballotForm">
+
+            <div class="candidate-grid">
+
+                {% for candidate_id, candidate in candidates.items() %}
+
+                <label class="candidate-card">
+
+                    <input
+                        type="radio"
+                        name="candidate"
+                        value="{{ candidate_id }}"
+                        required
+                    >
+
+                    <div class="candidate-content">
+
+                        <div class="candidate-avatar">
+                            {{ candidate_id }}
+                        </div>
+
+                        <h3>{{ candidate.name }}</h3>
+
+                        <p>{{ candidate.party }}</p>
+
+                        <div class="candidate-select">
+                            Select candidate
+                        </div>
+
+                    </div>
+
+                </label>
+
+                {% endfor %}
+
+            </div>
+
+            <div class="vote-submit">
+
+                <p>
+                    Your ballot will be recorded as an anonymous
+                    demonstration transaction.
+                </p>
+
+                <button type="submit" class="btn-primary">
+                    Confirm & Submit Vote →
+                </button>
+
+            </div>
+
+        </form>
+
+    {% endif %}
+
+</section>
+
+{% endblock %}
